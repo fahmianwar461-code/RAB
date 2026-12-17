@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>RAB Studio — Rencana Anggaran Biaya</title>
+    <link rel="stylesheet" href="styles.css?v=5">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="RAB Studio beranda">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 19V5h9l5 5v9H5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 5v5h5M8 14h8M8 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-name">rab<span>studio</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="save-state"><span class="save-dot"></span><span id="save-status">Tersimpan otomatis</span></span>
+          <button class="button button-primary" id="download-pdf" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Unduh PDF
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> PERENCANAAN PROYEK</div>
+            <h1>Rencana Anggaran Biaya</h1>
+            <p>Susun rincian pekerjaan dan dapatkan dokumen RAB yang siap dibagikan.</p>
+          </div>
+          <div class="heading-badge"><span class="badge-icon">✳</span> Dokumen baru</div>
+        </section>
+
+        <section class="document-card" aria-label="Informasi dokumen RAB">
+          <div class="document-symbol" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 19V5h9l5 5v9H5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 5v5h5M8 14h8M8 17h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <label class="title-field">
+            <span class="field-label">JUDUL RENCANA ANGGARAN</span>
+            <input id="rab-title" type="text" maxlength="120" value="ANGGARAN RENOVASI (ATAP, KUBAH, DAN GENTENG)" placeholder="Contoh: Anggaran Renovasi Rumah">
+          </label>
+          <div class="document-meta"><span class="meta-dot"></span> RAB <span id="document-date"></span></div>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="editor-card" aria-label="Editor rincian RAB">
+            <div class="editor-toolbar">
+              <div>
+                <h2>Rincian anggaran</h2>
+                <p>Kelompokkan pekerjaan, lalu isi volume dan harga satuannya.</p>
+              </div>
+              <button class="button button-secondary" id="add-section" type="button">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                Tambah bagian
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="budget-table">
+                <colgroup>
+                  <col class="col-no">
+                  <col class="col-description">
+                  <col class="col-volume">
+                  <col class="col-unit">
+                  <col class="col-price">
+                  <col class="col-amount">
+                  <col class="col-action">
+                </colgroup>
+                <thead>
+                  <tr class="table-labels">
+                    <th>No</th>
+                    <th>Uraian Pekerjaan</th>
+                    <th>Volume</th>
+                    <th>Satuan</th>
+                    <th>Harga Satuan</th>
+                    <th>Jumlah Harga</th>
+                    <th><span class="sr-only">Aksi</span></th>
+                  </tr>
+                  <tr class="table-numbers" aria-hidden="true">
+                    <th>01</th><th>02</th><th>03</th><th>04</th><th>05</th><th>06</th><th></th>
+                  </tr>
+                </thead>
+                <tbody id="budget-body"></tbody>
+              </table>
+              <div class="empty-state" id="empty-state" hidden>
+                <span class="empty-icon">＋</span>
+                <strong>Mulai susun RAB Anda</strong>
+                <span>Tambahkan bagian terlebih dahulu, lalu klik “+ Tambah pekerjaan” pada baris bagian tersebut.</span>
+                <button class="button button-secondary" id="empty-add-section" type="button">Tambah bagian pertama</button>
+              </div>
+            </div>
+            <div class="table-footer">
+              <span><span class="footer-check">✓</span> Jumlah harga dihitung otomatis dari volume × harga satuan.</span>
+              <span class="item-count" id="item-count">0 item</span>
+            </div>
+          </section>
+
+          <aside class="summary-card" aria-label="Ringkasan anggaran">
+            <div class="summary-heading">
+              <div>
+                <span class="summary-overline">RINGKASAN</span>
+                <h2>Total anggaran</h2>
+              </div>
+              <span class="summary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5h16M6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11A2.5 2.5 0 0 1 6.5 4Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 15h3m2 0h3m-8 3h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <div class="total-amount" id="grand-total">Rp0</div>
+            <div class="summary-divider"></div>
+            <div class="summary-stat"><span>Jumlah bagian</span><strong id="section-count">0 bagian</strong></div>
+            <div class="summary-stat"><span>Jumlah pekerjaan</span><strong id="summary-item-count">0 item</strong></div>
+            <div class="summary-note"><span class="note-spark">✳</span><span>Pastikan setiap volume dan harga satuan sudah sesuai sebelum mengunduh PDF.</span></div>
+            <button class="button button-preview" id="preview-pdf" type="button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
+              Pratinjau PDF
+            </button>
+            <button class="button button-download" id="summary-download" type="button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Unduh RAB PDF
+            </button>
+            <div class="pdf-hint"><span class="pdf-hint-icon">▤</span> Format PDF · Siap dicetak</div>
+          </aside>
+        </div>
+        <footer class="page-footer"><span>RAB Studio</span><span>Perencanaan yang rapi, proyek yang pasti.</span></footer>
+      </main>
+      <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-title">
+        <div class="preview-shell">
+          <header class="preview-header">
+            <div>
+              <h2 id="preview-title">Pratinjau RAB</h2>
+              <p>Periksa dokumen sebelum mengunduh.</p>
+            </div>
+            <button class="preview-close" id="close-preview" type="button" aria-label="Tutup pratinjau">×</button>
+          </header>
+          <iframe id="pdf-preview-frame" title="Pratinjau dokumen RAB"></iframe>
+          <footer class="preview-footer">
+            <span>PDF siap dicetak</span>
+            <div>
+              <button class="button button-secondary" id="cancel-preview" type="button">Tutup</button>
+              <button class="button button-download" id="preview-download" type="button">Unduh PDF</button>
+            </div>
+          </footer>
+        </div>
+      </dialog>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script src="app.js?v=3"></script>
+  </body>
+</html>
